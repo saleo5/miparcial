@@ -35,3 +35,12 @@ Se crea como se pide un proxyservice y un controller para el proxy, y el mathapp
 Ya se tienen creadas las instancias de EC2 en amazon aws academy:
 
 ![](img/instanciascreadas.png)
+
+
+
+## pruebas de que ya está corriendo: 
+- En local: 
+![](img/corriendo en local)
+
+- Subiendo a las instancias EC2:
+![](img/instanciacorriendo.png)

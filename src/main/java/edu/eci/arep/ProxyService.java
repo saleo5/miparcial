@@ -3,6 +3,7 @@ package edu.eci.arep;
 import org.springframework.stereotype.Service;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.net.http.HttpClient;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 
@@ -29,7 +30,31 @@ public class ProxyService {
         return (val != null && !val.isEmpty() );
     }
 
-    public String forward(String whereTo){
-
+    public String forward(String patch){
+        try {
+            return call(serverURL1 + patch);
+        } catch (Exception e1) {
+            System.out.println("x Activo caido");
+            try{
+                return call(serverURL2 +patch);
+            } catch (Exception e2){
+                return "{\"error\":\"ambos servers caidos\"}";
+            }
+        }        
     }
+    private String call(String usrStr){
+        URL url = new URL(usrStr);
+        HttpURLConnection con = (HttpURLConnection)url.openConnection();
+        con.setRequestMethod("GET");
+        con.setConnectTimeout(3000);
+        con.setReadTimeout(3000);
+
+        BufferedReader reader = new BufferedReader(new InputStreamReader(con.getInputStream()));
+        StringBuffer sb = bufferstring = new StringBuffer();
+        String line;
+        while (line = reader.readLine() != null) sb.append(line);
+        reader.close();
+        return sb.toString();
+    }
+
 }
